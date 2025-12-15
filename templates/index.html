@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Moteur de recherche</title>
+</head>
+<body>
+    <h1>Moteur de recherche</h1>
+
+    <form method="post">
+        <label>Requête :</label>
+        <input type="text" name="query" required>
+
+        <label>Top k :</label>
+        <input type="number" name="topk" value="5">
+
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% if results is not none %}
+        <h2>Résultats</h2>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Source</th>
+                <th>Score</th>
+            </tr>
+            {% for _, row in results.iterrows() %}
+            <tr>
+                <td>{{ row.doc_id }}</td>
+                <td>{{ row.titre }}</td>
+                <td>{{ row.source }}</td>
+                <td>{{ row.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
