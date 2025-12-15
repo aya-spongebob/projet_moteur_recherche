@@ -59,3 +59,18 @@ resultats = engine.search(requete, top_k=5)
 
 print("\nRésultats de la recherche :")
 print(resultats.to_string(index=False))
+
+from SourceComparison import SourceComparison
+
+comparison = SourceComparison(corpus)
+
+common_words, reddit_words, arxiv_words = comparison.compare(top_n=10)
+
+print("\n--- Mots fréquents dans les deux sources ---")
+print(common_words.to_string(index=False))
+
+print("\n--- Mots spécifiques Reddit ---")
+print(reddit_words.to_string(index=False))
+
+print("\n--- Mots spécifiques Arxiv ---")
+print(arxiv_words.to_string(index=False))
