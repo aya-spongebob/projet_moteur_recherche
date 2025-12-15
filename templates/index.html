@@ -1,40 +1,158 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8">
-    <title>Moteur de recherche</title>
+  <meta charset="utf-8">
+  <title>Moteur de recherche</title>
 </head>
 <body>
-    <h1>Moteur de recherche</h1>
+  <h1>Moteur de recherche</h1>
 
-    <form method="post">
-        <label>Requête :</label>
-        <input type="text" name="query" required>
+  <h2>Filtres</h2>
+  <form method="post">
+    <label>Source :</label>
+    <select name="source_filter">
+      <option value="all" {% if source_filter=="all" %}selected{% endif %}>Toutes</option>
+      <option value="reddit" {% if source_filter=="reddit" %}selected{% endif %}>Reddit</option>
+      <option value="arxiv" {% if source_filter=="arxiv" %}selected{% endif %}>Arxiv</option>
+    </select>
 
-        <label>Top k :</label>
-        <input type="number" name="topk" value="5">
+    <label>Auteur :</label>
+    <select name="author_filter">
+      <option value="all" {% if author_filter=="all" %}selected{% endif %}>Tous</option>
+      {% for a in authors_list %}
+        <option value="{{ a }}" {% if author_filter==a %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
 
-        <button type="submit">Rechercher</button>
-    </form>
+    <label>Date début :</label>
+    <input type="date" name="date_from" value="{{ date_from }}">
+
+    <label>Date fin :</label>
+    <input type="date" name="date_to" value="{{ date_to }}">
+
+    <button type="submit">Appliquer</button>
+
+    <p>
+      <b>Documents filtrés :</b> {{ count_total }}
+      | <b>Reddit :</b> {{ count_reddit }}
+      | <b>Arxiv :</b> {{ count_arxiv }}
+    </p>
+
+    <hr>
+
+    <h2>Comparaison (Top N)</h2>
+    <label>Top N :</label>
+    <input type="number" name="top_n" value="{{ top_n }}" min="1" max="50">
+    <button type="submit">Afficher Top N</button>
+
+    <h3>Top {{ top_n }} mots fréquents dans les deux sources</h3>
+    <table border="1">
+      <tr>
+        {% for c in common_words.columns %}
+          <th>{{ c }}</th>
+        {% endfor %}
+      </tr>
+      {% for _, row in common_words.iterrows() %}
+      <tr>
+        {% for c in common_words.columns %}
+          <td>{{ row[c] }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Top {{ top_n }} mots spécifiques Reddit</h3>
+    <table border="1">
+      <tr>
+        {% for c in reddit_words.columns %}
+          <th>{{ c }}</th>
+        {% endfor %}
+      </tr>
+      {% for _, row in reddit_words.iterrows() %}
+      <tr>
+        {% for c in reddit_words.columns %}
+          <td>{{ row[c] }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Top {{ top_n }} mots spécifiques Arxiv</h3>
+    <table border="1">
+      <tr>
+        {% for c in arxiv_words.columns %}
+          <th>{{ c }}</th>
+        {% endfor %}
+      </tr>
+      {% for _, row in arxiv_words.iterrows() %}
+      <tr>
+        {% for c in arxiv_words.columns %}
+          <td>{{ row[c] }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Recherche (TF-IDF) sur corpus filtré</h2>
+    <label>Requête :</label>
+    <input type="text" name="query" value="{{ query }}">
+
+    <label>Top k :</label>
+    <input type="number" name="topk" value="{{ topk }}" min="1" max="200">
+
+    <button type="submit">Rechercher</button>
 
     {% if results is not none %}
-        <h2>Résultats</h2>
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Titre</th>
-                <th>Source</th>
-                <th>Score</th>
-            </tr>
-            {% for _, row in results.iterrows() %}
-            <tr>
-                <td>{{ row.doc_id }}</td>
-                <td>{{ row.titre }}</td>
-                <td>{{ row.source }}</td>
-                <td>{{ row.score }}</td>
-            </tr>
-            {% endfor %}
-        </table>
+      <h3>Résultats</h3>
+      <table border="1">
+        <tr>
+          <th>ID</th><th>Titre</th><th>Source</th><th>Score</th>
+        </tr>
+        {% for _, row in results.iterrows() %}
+        <tr>
+          <td>{{ row.doc_id }}</td>
+          <td>{{ row.titre }}</td>
+          <td>{{ row.source }}</td>
+          <td>{{ row.score }}</td>
+        </tr>
+        {% endfor %}
+      </table>
     {% endif %}
+
+    <hr>
+
+    <h2>Tendance temporelle (par année)</h2>
+    <label>Mot :</label>
+    <input type="text" name="trend_word" value="{{ trend_word }}">
+    <button type="submit">Afficher tendance</button>
+
+    {% if trend_word %}
+      <h3>Global</h3>
+      <table border="1">
+        <tr><th>Année</th><th>Occurrences</th></tr>
+        {% for y, v in global_trend %}
+          <tr><td>{{ y }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+
+      <h3>Reddit</h3>
+      <table border="1">
+        <tr><th>Année</th><th>Occurrences</th></tr>
+        {% for y, v in reddit_trend %}
+          <tr><td>{{ y }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+
+      <h3>Arxiv</h3>
+      <table border="1">
+        <tr><th>Année</th><th>Occurrences</th></tr>
+        {% for y, v in arxiv_trend %}
+          <tr><td>{{ y }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </form>
 </body>
 </html>

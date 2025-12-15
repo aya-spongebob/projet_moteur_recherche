@@ -1,4 +1,21 @@
 id	titre	auteur	date	url	texte	type
-0	Climate change discussion	user123	2024-01-01	https://reddit.com	"Climate change is a global issue.
-People discuss climate policies."	Reddit
-1	Climate models	Smith	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions.	Arxiv
+0	Reddit post 0 about climate	user0	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 0.	Reddit
+1	Arxiv paper 1 on models	Author1	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 1.	Arxiv
+2	Reddit post 2 about climate	user2	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 2.	Reddit
+3	Arxiv paper 3 on models	Author3	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 3.	Arxiv
+4	Reddit post 4 about climate	user4	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 4.	Reddit
+5	Arxiv paper 5 on models	Author5	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 5.	Arxiv
+6	Reddit post 6 about climate	user6	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 6.	Reddit
+7	Arxiv paper 7 on models	Author7	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 7.	Arxiv
+8	Reddit post 8 about climate	user8	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 8.	Reddit
+9	Arxiv paper 9 on models	Author9	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 9.	Arxiv
+10	Reddit post 10 about climate	user10	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 10.	Reddit
+11	Arxiv paper 11 on models	Author11	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 11.	Arxiv
+12	Reddit post 12 about climate	user12	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 12.	Reddit
+13	Arxiv paper 13 on models	Author13	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 13.	Arxiv
+14	Reddit post 14 about climate	user14	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 14.	Reddit
+15	Arxiv paper 15 on models	Author15	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 15.	Arxiv
+16	Reddit post 16 about climate	user16	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 16.	Reddit
+17	Arxiv paper 17 on models	Author17	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 17.	Arxiv
+18	Reddit post 18 about climate	user18	2024-01-01	https://reddit.com	Climate change is a global issue. People discuss climate policies and energy transition. Post number 18.	Reddit
+19	Arxiv paper 19 on models	Author19	2023-10-10	https://arxiv.org	This paper studies climate models and climate predictions with data and simulations. Paper number 19.	Arxiv
